@@ -4,8 +4,19 @@ import streamlit as st
 
 st.title("Vyhledávání v libretu – Almira")
 
-df = pd.read_excel("ALMIRA-VSTUP-DO-APKY.xlsx")
+df = pd.read_excel("data/ALMIRA-VSTUP-DO-APKY.xlsx")
 df.columns = df.columns.str.strip()
+
+WORD_COL = "final_word"
+
+required = {"pdf_page", "system", WORD_COL}
+missing = required - set(df.columns)
+
+if missing:
+    st.error(f"V Excelu chybí sloupce: {missing}")
+    st.write("Nalezené sloupce:")
+    st.write(df.columns.tolist())
+    st.stop()
 
 query = st.text_input(
     "Hledaný výraz",
@@ -22,15 +33,14 @@ if query:
     df["word_id"] = df.groupby(["pdf_page", "system"]).cumcount() + 1
 
     system_text = (
-        df.groupby(["pdf_page", "system"])["word_norm"]
+        df.groupby(["pdf_page", "system"])[WORD_COL]
         .apply(lambda x: " ".join(x.astype(str)))
         .reset_index(name="context")
     )
 
-    query_clean = query.strip()
-    pattern = "^" + re.escape(query_clean).replace(r"\*", ".*") + "$"
+    pattern = "^" + re.escape(query.strip()).replace(r"\*", ".*") + "$"
 
-    mask = df["word_norm"].astype(str).str.match(
+    mask = df[WORD_COL].astype(str).str.match(
         pattern,
         case=False,
         na=False
@@ -38,7 +48,7 @@ if query:
 
     results = df.loc[
         mask,
-        ["pdf_page", "system", "word_id", "word_norm"]
+        ["pdf_page", "system", "word_id", WORD_COL]
     ]
 
     results = results.merge(
