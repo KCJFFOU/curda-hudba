@@ -18,6 +18,9 @@ if missing:
     st.write(df.columns.tolist())
     st.stop()
 
+df = df.dropna(subset=[WORD_COL]).copy()
+df[WORD_COL] = df[WORD_COL].astype(str)
+
 query = st.text_input(
     "Hledaný výraz",
     placeholder="např. osman, uč*, *tel, os*an"
@@ -34,13 +37,13 @@ if query:
 
     system_text = (
         df.groupby(["pdf_page", "system"])[WORD_COL]
-        .apply(lambda x: " ".join(x.astype(str)))
+        .apply(lambda x: " ".join(x.tolist()))
         .reset_index(name="context")
     )
 
     pattern = "^" + re.escape(query.strip()).replace(r"\*", ".*") + "$"
 
-    mask = df[WORD_COL].astype(str).str.match(
+    mask = df[WORD_COL].str.match(
         pattern,
         case=False,
         na=False
