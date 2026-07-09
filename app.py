@@ -4,7 +4,7 @@ import streamlit as st
 
 st.title("Vyhledávání v libretu – Almira")
 
-df = pd.read_excel("data/ALMIRA-VSTUP-DO-APKY.xlsx")
+df = pd.read_excel("ALMIRA-VSTUP-DO-APKY.xlsx")
 df.columns = df.columns.str.strip()
 
 WORD_COL = "final_word"
