@@ -1,0 +1,28 @@
+{
+  "release": "curda-libretto-experimental-v1",
+  "baseline_sha256": "8208fdfe78acc63ceb40024af5ae9fd199de7fdae24b00130e883f226c74e423",
+  "baseline_rows": 282906,
+  "source_row_definition": "logical CSV record number, header=1; first data record=2",
+  "layers": {
+    "segmentation": 4985,
+    "character": 591,
+    "order_proposals": 691,
+    "order_changed_positions": 2359
+  },
+  "previously_reviewed": {
+    "segmentation": 204,
+    "character": 13,
+    "order_proposals": 41
+  },
+  "excluded": {
+    "segmentation": 276,
+    "character": 14,
+    "order": 31,
+    "known_lexical_veto": 11
+  },
+  "tables": {
+    "lexikalni_navrhy.csv": "0c8d86470d4f5212c9b160be027c361cbfa7375c398ca79b50db2b33bdf11332",
+    "poradi_navrhy.csv": "a2d8a3c406c01a14458305b5a86d556cd49472fd2b9e2a462ca8d20016816f23",
+    "prehled_oper.csv": "515c81c7fa9669d535e3125a98b49224d6ffbdb0633b224270b7f259b91735ee"
+  }
+}
